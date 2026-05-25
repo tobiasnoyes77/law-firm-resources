@@ -296,9 +296,8 @@
 
   <div class="header">
     <div class="header-eyebrow">Before You Go to Court</div>
-    <div class="header-instruction">Choose one or two takeaways from the course that felt most relevant to you.</div>
-    <p>Review the reflection language so you're ready if the judge asks, <strong>"What did you learn, and how will that change your behavior?"</strong></p>
-    <p>Don't memorize the language word for word. Use it as a starting point to prepare an answer in your own voice. The judge wants to hear genuine understanding, not a recitation.</p>
+    <div class="header-instruction">Choose one or two takeaways from the course that felt most relevant to you. A little preparation goes a long way.</div>
+    <p>Be prepared to answer, <strong>"What did you learn, and how will that change your behavior?"</strong> Use the information below as a starting point to prepare an answer in your own voice. The judge wants genuine understanding, not a recitation.</p>
   </div>
 
   <!-- ── Strong Points ── -->
@@ -738,6 +737,28 @@
       if (!isOpen) item.classList.add('open');
     });
   });
+</script>
+<script>
+  (function () {
+    function findAPI(win) {
+      var tries = 0;
+      while (!win.API && win.parent && win.parent !== win) {
+        if (++tries > 7) return null;
+        win = win.parent;
+      }
+      return win.API || null;
+    }
+    var API = findAPI(window);
+    if (API) {
+      API.LMSInitialize("");
+      API.LMSSetValue("cmi.core.lesson_status", "completed");
+      API.LMSSetValue("cmi.core.score.raw", "100");
+      API.LMSCommit("");
+      window.addEventListener("beforeunload", function () {
+        API.LMSFinish("");
+      });
+    }
+  })();
 </script>
 </body>
 </html>
